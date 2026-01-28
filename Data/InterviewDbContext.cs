@@ -23,5 +23,14 @@ public class AppDbContext : DbContext
             .WithMany(d => d.interview_mistakes)
             .HasForeignKey(q => q.fk_difficulty_level_id)
             .OnDelete(DeleteBehavior.SetNull);
+
+        var difficulty_levels = new List<difficulty_level>
+        {
+            new difficulty_level {pk_difficulty_level_id = 1, display_name = "Easy"},
+            new difficulty_level {pk_difficulty_level_id = 2, display_name = "Medium"},
+            new difficulty_level {pk_difficulty_level_id = 3, display_name = "Difficult"},
+        };
+
+        modelBuilder.Entity<difficulty_level>().HasData(difficulty_levels);
     }
 }
